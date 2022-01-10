@@ -98,7 +98,7 @@
 
 .updateProfileBtn {
     border: none;
-    background-color: tomato;
+    background-color: var(--activeColor);
     color: white;
     font: 300 16px "Roboto";
     width: 100%;
@@ -112,7 +112,7 @@
 }
 
 .updateProfileBtn:hover {
-    background-color: rgb(179, 66, 46);
+    opacity: 0.75;
 }
 
 @media screen and (max-width: 768px) {

@@ -3,12 +3,12 @@ import { useEffect } from 'react';
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useAlert } from "react-alert";
-import MetaData from "../layout/MetaData";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { Button } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import SideBar from "./Sidebar";
+import MetaData from "../layout/MetaData";
 import {
     clearErrors,
     getAdminProduct,
@@ -58,19 +58,19 @@ function ProductList() {
 
     const columns = [
 
-        { 
-            field: "ind", 
-            headerName: "No.", 
-            minWidth: 100, 
+        {
+            field: "ind",
+            headerName: "No.",
+            minWidth: 100,
             flex: 0.5
-         },
+        },
 
-        { 
-            field: "id", 
-            headerName: "Product ID", 
-            minWidth: 200, 
+        {
+            field: "id",
+            headerName: "Product ID",
+            minWidth: 200,
             flex: 0.5
-         },
+        },
 
         {
             field: "name",
@@ -126,7 +126,7 @@ function ProductList() {
     products &&
         products.forEach((item, i) => {
             rows.push({
-                ind: i + 1, 
+                ind: (i + 1),
                 id: item._id,
                 stock: item.stock,
                 price: item.price,

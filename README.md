@@ -61,7 +61,8 @@ Follow these instructions to get the project up and running on your local machin
 You need to have the following software installed on your computer:
 
 - [Node.js](https://nodejs.org/) 26. The backend uses Mongoose 9 and the frontend builds with Vite 8.
-- [Bun](https://bun.sh), [npm](https://www.npmjs.com/), [pnpm](https://pnpm.io/) or [Yarn](https://yarnpkg.com/) package manager
+- [Bun](https://bun.sh). The start, dev and build scripts run with it.
+- [pnpm](https://pnpm.io/) 10.5 or newer. Every install also runs `pnpm install` in the `frontend` folder, even if you use Bun, [npm](https://www.npmjs.com/) or [Yarn](https://yarnpkg.com/) for the root folder.
 
 ### Installation
 
@@ -187,7 +188,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 [repo]: https://github.com/nixrajput/ecommerce-mern
 [issues]: https://github.com/nixrajput/ecommerce-mern/issues
 [pulls]: https://github.com/nixrajput/ecommerce-mern/pulls
-[license]: https://github.com/nixrajput/ecommerce-mern/blob/master/LICENSE.md
+[license]: https://github.com/nixrajput/ecommerce-mern/blob/master/LICENSE
 
 ## Activities
 

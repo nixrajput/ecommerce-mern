@@ -1,7 +1,7 @@
 name: Dependency Review
 
 # Flags vulnerable or disallowed-license dependencies introduced by a PR before
-# they merge. Dependabot update PRs are off, so this is the hard PR gate.
+# they merge.
 on:
   pull_request:
     branches: ["master"]
@@ -9,10 +9,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: dependency-review-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   dependency-review:
     name: Dependency review
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

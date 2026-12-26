@@ -17,6 +17,7 @@ jobs:
   build:
     name: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # Dummy build-time env so steps like `next build` that read env at build
     # succeed in CI (same approach as portfolio-nextjs). Add this repo's
     # build-time vars here with placeholder values.
@@ -44,7 +45,7 @@ jobs:
         with:
           bun-version: 1.4.5
       - if: steps.pm.outputs.pm != 'bun'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: ${{ steps.pm.outputs.pm }}

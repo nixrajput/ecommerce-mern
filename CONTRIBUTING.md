@@ -4,7 +4,7 @@ We appreciate your interest in contributing to NixLab Shop, an e-commerce web ap
 
 ## Code of Conduct
 
-Please review and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). We expect all contributors to be respectful, considerate, and inclusive when interacting with the project and its community.
+Please review and adhere to our [Code of Conduct](https://github.com/nixrajput/.github/blob/main/CODE_OF_CONDUCT.md). We expect all contributors to be respectful, considerate, and inclusive when interacting with the project and its community.
 
 ## How to Contribute
 
@@ -51,6 +51,7 @@ Here are the steps to contribute to this project:
 - Follow the project's coding style and guidelines.
 - Write clear and concise code with comments where necessary.
 - Test your changes thoroughly before submitting a Pull Request.
+- Raise `version` in `package.json` and add an entry to `CHANGELOG.md`. A check fails without the new version, unless you change only `.github/` or `.nvmrc`.
 - Keep Pull Requests focused on a single feature or bug fix.
 - Be responsive to feedback and be willing to make improvements as requested.
 

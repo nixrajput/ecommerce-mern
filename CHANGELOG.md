@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to NixLab Shop are listed here, newest first. Versions follow [Semantic Versioning](https://semver.org).
+
+## 1.1.2
+
+- Fix the known vulnerabilities in `axios`, `cross-spawn`, `minimatch`, `mongodb` and `semver`.
+- Update Mongoose, Stripe, Helmet, Cloudinary, the frontend packages and Vite. The shop looks and works the same as before.
+- Say in the README that the project needs both Bun and pnpm.
+
+## 1.1.1
+
+- Move to Node.js 26 and pnpm 12.
+
+## 1.1.0
+
+- Upgrade the dependencies.
+
+## 1.0.1
+
+- Add the CI, release and security workflows.

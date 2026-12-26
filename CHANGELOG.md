@@ -14,6 +14,8 @@ All notable changes to NixLab Shop are listed here, newest first. Versions follo
 
 ## 1.1.0
 
+- **Changed:** the payment needs `orderItems` and takes the prices from the database. It ignores `amount`.
+- Move the frontend from Create React App to Vite.
 - Upgrade the dependencies.
 
 ## 1.0.1

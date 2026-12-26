@@ -49,7 +49,7 @@ The tests cover most of these rules. Never weaken a test to make a change pass.
 
 ## Things that are easy to break
 
-- **The totals exist twice:** `priceOrder` in `backend/modules/order/controllers/index.js`, and `frontend/src/components/modules/checkout/order-summary/index.jsx`. If you change one, change both, or the API refuses paid orders.
+- **The totals exist twice:** `priceOrder` in `backend/modules/order/controllers/index.js`, and `frontend/src/components/modules/checkout/order-summary/index.jsx`. If you change one, change both, or the API refuses paid orders. Known bug: the cart page (`frontend/src/components/modules/cart/my-cart/index.jsx`) has its own calculation with a discount, so it can show a different total than the checkout.
 - **The content security policy in `backend/app.js`** allows scripts only from this site and Stripe. A new outside script or API needs an entry there.
 - **There are two lockfiles.** Update the packages of `frontend/` in that folder.
 - **Update `@stripe/stripe-js` and `@stripe/react-stripe-js` together**, and test the payment page.

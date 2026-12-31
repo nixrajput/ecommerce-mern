@@ -4,6 +4,8 @@
 
 **ecommerce-mern** is an online shop with its API and its web client in one repo: accounts, cart, checkout with Stripe, reviews and an admin area. `ecommerce-api-nodejs` and `ecommerce-web-reactjs` hold a similar API and client as two repos. Beginners learn from this code, so keep it simple to read.
 
+[docs/architecture.md](docs/architecture.md) shows the parts, the data flow and how an order runs through the code.
+
 | Path | What it does |
 | --- | --- |
 | `backend/server.js` | Loads `backend/config/config.env`, connects to MongoDB and starts the server |

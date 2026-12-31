@@ -2,6 +2,10 @@
 
 All notable changes to NixLab Shop are listed here, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.1.4
+
+- Fix a known vulnerability in `glob`, which `rimraf` uses, and add an architecture document.
+
 ## 1.1.3
 
 - Fix a known vulnerability in `minimatch`, which `rimraf` and `nodemon` use.

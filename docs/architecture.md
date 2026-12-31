@@ -43,7 +43,7 @@ Controllers are wrapped in `middlewares/catchAsyncError.js`. Errors end in `midd
 
 ## Frontend
 
-`frontend/src/index.jsx` sets up the Redux store and the alerts. `frontend/src/App.jsx` loads the signed-in user and maps each top path to a module in `components/modules/`. `ProtectedRoute` in `components/route/index.jsx` wraps the pages that need a login.
+`frontend/src/index.jsx` provides the Redux store from `redux/store.js` and the alerts. `frontend/src/App.jsx` loads the signed-in user and maps each top path to a module in `components/modules/`. `ProtectedRoute` in `components/route/index.jsx` wraps the pages that need a login.
 
 State is in Redux with `redux-thunk`. The files in `redux/actions/` call the API with Axios, and the files in `redux/reducers/` hold the results.
 
@@ -89,9 +89,9 @@ The frontend paths below are in `frontend/src/`.
 5. The browser confirms the card payment with Stripe.
 6. The browser sends the address, the items and the payment id to `POST /api/v1/order/new`.
 7. `createNewOrder` prices the items again. It reads the PaymentIntent from Stripe and compares status, amount, currency and user. Then it saves the order. The unique index on `paymentInfo.id` stops two requests that arrive at the same time from using one payment twice.
-8. The customer sees the order under `/orders`. An admin changes its status (`updateOrder`). `Shipped` lowers the product stock, and `Delivered` records the delivery time.
+8. The customer sees the order under `/orders`. An admin changes its status with `updateOrder`, which also updates the product stock and the delivery time.
 
-The total is calculated in two places: `priceOrder` in `backend/modules/order/controllers/index.js` and `checkout/order-summary`. Change both together.
+`priceOrder` in `backend/modules/order/controllers/index.js` sets the total that the customer pays. `checkout/order-summary` repeats that calculation for the page. Change both together.
 
 ## Tests
 

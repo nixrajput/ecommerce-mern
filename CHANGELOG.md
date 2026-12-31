@@ -2,6 +2,10 @@
 
 All notable changes to NixLab Shop are listed here, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.1.3
+
+- Fix a known vulnerability in `minimatch`, which `rimraf` and `nodemon` use.
+
 ## 1.1.2
 
 - Fix the known vulnerabilities in `axios`, `cross-spawn`, `minimatch`, `mongodb` and `semver`.

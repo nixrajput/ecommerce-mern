@@ -2,6 +2,7 @@ import "../Dashboard.css";
 import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useAlert } from "../../../helpers/alert";
+import { PICTURE_TYPES } from "../../../helpers/pictureTypes";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   MdAttachMoney,
@@ -212,7 +213,7 @@ function UpdateProduct() {
               <input
                 type="file"
                 name="avatar"
-                accept="image/*"
+                accept={PICTURE_TYPES}
                 onChange={updateProductImagesChange}
                 multiple
               />

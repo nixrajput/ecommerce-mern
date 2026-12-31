@@ -2,6 +2,10 @@
 
 All notable changes to NixLab Shop are listed here, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.1.5
+
+- Accept only picture data (PNG, JPEG, WebP, GIF or AVIF) for avatars and products.
+
 ## 1.1.4
 
 - Fix a known vulnerability in `glob`, which `rimraf` uses, and add an architecture document.

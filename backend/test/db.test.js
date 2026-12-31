@@ -1,5 +1,6 @@
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
+const cloudinary = require("cloudinary");
 const mongoose = require("mongoose");
 const { MongoMemoryServer } = require("mongodb-memory-server-core");
 
@@ -138,4 +139,108 @@ test("two concurrent orders with one payment create one order", async () => {
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 400]);
   assert.equal(results.find((r) => r.status === 400).body.message, "This payment is already used.");
   assert.equal(await Order.countDocuments({ "paymentInfo.id": "pi_race" }), 1);
+});
+
+// A real 1x1 PNG, in the form that a browser's FileReader gives.
+const PNG =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+const NOT_PICTURES = [
+  "picture.png",
+  "https://example.test/picture.png",
+  "data:image/svg+xml;base64,PHN2Zy8+",
+  "data:application/pdf;base64,JVBERi0=",
+  "data:image/png,plain",
+  "data:image/png;base64,",
+  PNG.replace("data:", "DATA:"),
+  PNG.replace("image/png", "image/PNG"),
+  `${PNG}\n`,
+  `${PNG}\npicture.png`,
+  `picture.png\n${PNG}`,
+  { path: "picture.png" },
+  [PNG],
+];
+const PICTURE_MESSAGE = "Choose a PNG, JPEG, WebP, GIF or AVIF picture.";
+
+// Replaces Cloudinary, so no test sends or deletes a picture.
+const fakeCloudinary = (t) => ({
+  upload: t.mock.method(cloudinary.v2.uploader, "upload", async () => ({
+    public_id: "new",
+    secure_url: "https://example.test/new.png",
+  })),
+  destroy: t.mock.method(cloudinary.v2.uploader, "destroy", async () => ({})),
+});
+
+test("the profile accepts only picture data as an avatar", async (t) => {
+  const { upload, destroy } = fakeCloudinary(t);
+  const user = await User.create({
+    name: "zz-dummy-carol",
+    email: "zz-dummy-carol@example.test",
+    password: "carol-pass-1",
+    avatar: { public_id: "old", url: "https://example.test/old.png" },
+  });
+  const token = user.generateToken();
+  const savedAvatar = async () => (await User.findById(user._id)).avatar.public_id;
+
+  for (const avatar of NOT_PICTURES) {
+    const res = await call("PUT", "/user/me/update", { avatar }, token);
+    assert.equal(res.status, 400, JSON.stringify(avatar));
+    assert.deepEqual(res.body, { success: false, message: PICTURE_MESSAGE });
+  }
+  assert.equal(upload.mock.callCount(), 0);
+  assert.equal(destroy.mock.callCount(), 0);
+  assert.equal(await savedAvatar(), "old");
+
+  // The website sends the picture as a form field.
+  const form = new FormData();
+  form.set("avatar", PNG);
+  const res = await fetch(`${base}/user/me/update`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}` },
+    body: form,
+  });
+  assert.equal(res.status, 200);
+  assert.equal(upload.mock.calls[0].arguments[0], PNG);
+  assert.equal(destroy.mock.calls[0].arguments[0], "old");
+  assert.equal(await savedAvatar(), "new");
+});
+
+test("products accept only picture data as images", async (t) => {
+  const { upload, destroy } = fakeCloudinary(t);
+  const admin = await User.create({
+    name: "zz-dummy-dave",
+    email: "zz-dummy-dave@example.test",
+    password: "dave-pass-12",
+    role: "admin",
+  });
+  const token = admin.generateToken();
+  const fields = { name: "zz-dummy-camera", price: 100, category: "Camera", stock: 1 };
+  const product = await Product.create({
+    ...fields,
+    user: admin._id,
+    images: [{ public_id: "old", url: "https://example.test/old.png" }],
+  });
+  const create = (images) => call("POST", "/admin/product/create", { ...fields, images }, token);
+  const update = (images) => call("PUT", `/admin/product/${product._id}`, { images }, token);
+
+  for (const send of [create, update]) {
+    for (const value of NOT_PICTURES) {
+      // A list of pictures is allowed here, so each value is also sent after a real picture.
+      const lists = Array.isArray(value) ? [[value]] : [value, [PNG, value]];
+      for (const images of lists) {
+        const res = await send(images);
+        assert.equal(res.status, 400, JSON.stringify(images));
+        if (typeof value === "string") assert.equal(res.body.message, PICTURE_MESSAGE);
+      }
+    }
+  }
+  assert.equal(upload.mock.callCount(), 0);
+  assert.equal(destroy.mock.callCount(), 0);
+  assert.equal(await Product.countDocuments({ name: fields.name }), 1);
+  assert.equal((await Product.findById(product._id)).images[0].public_id, "old");
+
+  assert.equal((await create(PNG)).status, 201);
+  assert.equal(destroy.mock.callCount(), 0);
+  assert.equal((await update([PNG, PNG])).status, 200);
+  assert.deepEqual(upload.mock.calls.map((made) => made.arguments[0]), [PNG, PNG, PNG]);
+  assert.equal(destroy.mock.calls[0].arguments[0], "old");
 });

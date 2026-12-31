@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import { useAlert } from "../../../helpers/alert";
+import { PICTURE_TYPES } from "../../../helpers/pictureTypes";
 import { BiArrowBack } from "react-icons/bi";
 import { MdCake, MdFace, MdMale, MdPhotoCamera } from "react-icons/md";
 import {
@@ -111,7 +112,7 @@ function UpdateProfile() {
             <input
               type="file"
               name="avatar"
-              accept="image/*"
+              accept={PICTURE_TYPES}
               ref={imageRef}
               disabled={loading}
               onChange={updateProfileDataChange}

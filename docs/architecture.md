@@ -68,7 +68,7 @@ A password change or reset ends older tokens. For a forgotten password, the API 
 
 ## Images
 
-Product images and profile pictures go to Cloudinary. The browser reads each file as a data URL and sends it in a form. The product and user controllers upload it and store the Cloudinary `public_id` and URL. They delete the old image when it is replaced, and they delete the images of a deleted product or user.
+Product images and profile pictures go to Cloudinary. The browser reads each file as a data URL and sends it in a form. The product and user controllers accept only PNG, JPEG, WebP, GIF and AVIF, upload the picture and store the Cloudinary `public_id` and URL. They delete the old image when it is replaced, and they delete the images of a deleted product or user.
 
 ## Mail
 

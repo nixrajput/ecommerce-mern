@@ -2,6 +2,7 @@ const ErrorHandler = require("../../../utils/errorHandler");
 const catchAsyncError = require("../../../middlewares/catchAsyncError");
 const User = require("../models/userModel");
 const sendEmail = require("../../../utils/sendEmail");
+const checkPictureData = require("../../../utils/pictureData");
 const crypto = require("crypto");
 const cloudinary = require("cloudinary");
 const jwt = require("jsonwebtoken");
@@ -272,6 +273,8 @@ exports.updateUserProfile = catchAsyncError(async (req, res, next) => {
   }
 
   if (avatar) {
+    checkPictureData(avatar);
+
     if (user.avatar && user.avatar.public_id) {
       const imageId = user.avatar.public_id;
 

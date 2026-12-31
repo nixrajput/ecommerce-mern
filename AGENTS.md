@@ -48,6 +48,7 @@ The tests cover most of these rules. Never weaken a test to make a change pass.
 10. **The reset link uses `FRONTEND_URL`**, never the `Host` header, because a visitor can forge that header.
 11. **Card data goes only into the Stripe elements.** Never read it, store it or send it to the API.
 12. **Never put a secret in the frontend.** Everything there ends up in the public JavaScript.
+13. **Avatars and product images are picture data.** `pictureData.js` checks each one before an upload and before the old picture is deleted.
 
 ## Things that are easy to break
 

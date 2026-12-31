@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "../../../helpers/alert";
+import { PICTURE_TYPES } from "../../../helpers/pictureTypes";
 import {
   MdAttachMoney,
   MdCategory,
@@ -188,7 +189,7 @@ function NewProduct() {
               <input
                 type="file"
                 name="avatar"
-                accept="image/*"
+                accept={PICTURE_TYPES}
                 max={10}
                 onChange={createProductImagesChange}
                 multiple

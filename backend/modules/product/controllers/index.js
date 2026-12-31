@@ -2,6 +2,7 @@ const Product = require("../models/productModel");
 const ErrorHandler = require("../../../utils/errorHandler");
 const catchAsyncError = require("../../../middlewares/catchAsyncError");
 const ApiFeatures = require("../../../utils/apiFeatures");
+const checkPictureData = require("../../../utils/pictureData");
 const cloudinary = require("cloudinary");
 
 const MAX_IMAGES = 10;
@@ -18,7 +19,8 @@ const pickProductFields = (body) => {
   return fields;
 };
 
-// Returns the uploaded images as an array of strings, undefined when absent, or null when invalid.
+// Returns the uploaded images as an array of strings, undefined when absent, or null when it is no
+// list of strings. Throws a 400 when one is not picture data.
 const readImages = (value) => {
   if (value === undefined) return undefined;
 
@@ -31,6 +33,8 @@ const readImages = (value) => {
   ) {
     return null;
   }
+
+  images.forEach(checkPictureData);
 
   return images;
 };

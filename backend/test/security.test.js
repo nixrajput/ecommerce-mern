@@ -119,10 +119,11 @@ test("production errors hide internal messages", () => {
 });
 
 test("image lists are capped at 10 strings", () => {
-  assert.deepEqual(readImages("a"), ["a"]);
+  const picture = "data:image/png;base64,AAAA";
+  assert.deepEqual(readImages(picture), [picture]);
   assert.equal(readImages(undefined), undefined);
   assert.equal(readImages({ length: 1e9 }), null);
-  assert.equal(readImages(Array(11).fill("a")), null);
+  assert.equal(readImages(Array(11).fill(picture)), null);
   assert.equal(readImages([1]), null);
 });
 
